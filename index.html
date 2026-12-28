@@ -234,7 +234,7 @@ function showTab(tab){
 function checkPhone(){
  const field=$('phoneInput');
  const raw=field.value.trim();
- const digits=raw.replace(/\\D/g,'');
+ const digits=raw.replace(/\D/g,'');
  const result=$('phoneResult');
  $('phoneStatus').textContent='FORMAT CHECK';
 
@@ -244,7 +244,7 @@ function checkPhone(){
   return;
  }
 
- if(!/^\\+?[0-9 ()-]+$/.test(raw) || digits.length<7 || digits.length>15){
+ if(!/^\+?[0-9 ()-]+$/.test(raw) || digits.length<7 || digits.length>15){
   result.textContent='INVALID FORMAT. Use 7–15 digits and include your country code, for example +31...';
   $('phoneStatus').textContent='INVALID FORMAT';
   log('PHONE FORMAT CHECK FAILED');
